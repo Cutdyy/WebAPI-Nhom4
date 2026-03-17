@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt Phòng Khách Sạn</title>
+    <style>
+        body { font-family: sans-serif; padding: 30px; line-height: 1.6; }
+        .form-group { margin-bottom: 15px; }
+        input, select { padding: 8px; width: 200px; }
+        .btn-submit { background: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>📝 Tạo đơn đặt phòng mới</h2>
+    <div class="form-group">
+        <label>ID Người dùng:</label><br>
+        <input type="number" id="userId" placeholder="Ví dụ: 1">
+    </div>
+    <div class="form-group">
+        <label>ID Phòng:</label><br>
+        <input type="number" id="roomId" placeholder="Ví dụ: 1">
+    </div>
+    <div class="form-group">
+        <label>Ngày nhận phòng:</label><br>
+        <input type="date" id="checkIn">
+    </div>
+    <div class="form-group">
+        <label>Ngày trả phòng:</label><br>
+        <input type="date" id="checkOut">
+    </div>
+    <button class="btn-submit" onclick="submitBooking()">Xác nhận đặt phòng</button>
+
+    <script>
+        async function submitBooking() {
+            const data = {
+                user_id: document.getElementById('userId').value,
+                room_id: document.getElementById('roomId').value,
+                check_in_date: document.getElementById('checkIn').value,
+                check_out_date: document.getElementById('checkOut').value
+            };
+
+            const response = await fetch('http://127.0.0.1:8000/bookings/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            if (response.ok) {
+                alert('Đặt phòng thành công! Tổng tiền: ' + result.total_price.toLocaleString() + ' VNĐ');
+            } else {
+                alert('Lỗi: ' + result.detail);
+            }
+        }
+    </script>
+</body>
+</html>

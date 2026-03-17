@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Khách Sạn - Nhóm 11</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        h2 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .status-available { color: green; font-weight: bold; }
+        .btn { padding: 10px 15px; background: #28a745; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>🏨 Danh sách phòng khách sạn</h2>
+    <button class="btn" onclick="loadRooms()">Làm mới danh sách</button>
+    
+    <table id="roomTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Số Phòng</th>
+                <th>Loại Phòng</th>
+                <th>Giá/Đêm</th>
+                <th>Trạng Thái</th>
+            </tr>
+        </thead>
+        <tbody>
+            </tbody>
+    </table>
+
+    <script>
+        async function loadRooms() {
+            const response = await fetch('http://127.0.0.1:8000/rooms/');
+            const rooms = await response.json();
+            const tableBody = document.querySelector('#roomTable tbody');
+            tableBody.innerHTML = '';
+
+            rooms.forEach(room => {
+                const row = `<tr>
+                    <td>${room.id}</td>
+                    <td>${room.room_number}</td>
+                    <td>${room.room_type}</td>
+                    <td>${room.price_per_night.toLocaleString()} VNĐ</td>
+                    <td class="status-available">${room.status}</td>
+                </tr>`;
+                tableBody.innerHTML += row;
+            });
+        }
+        // Tự động tải khi mở trang
+        loadRooms();
+    </script>
+</body>
+</html>
